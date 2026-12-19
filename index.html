@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>TradeLab — Trading Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon">SIMULATOR • UANG VIRTUAL • BUKAN PLATFORM INVESTASI</div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TradeLab<small>Learning terminal</small></span></a>
+    <div class="top-actions"><span class="market-status"><i></i> SIMULATED MARKET</span><button id="resetBtn" class="quiet-btn">Reset akun</button></div>
+  </header>
+
+  <main class="layout">
+    <section class="welcome">
+      <div><p class="eyebrow">PAPER TRADING WORKSPACE</p><h1>Belajar pasar. <em>Tanpa uang sungguhan.</em></h1><p class="sub">Eksperimen dengan transaksi, risiko, dan strategi dalam lingkungan simulasi lokal.</p></div>
+      <div class="demo-card"><span class="demo-icon">ⓘ</span><div><b>Mode edukasi aktif</b><small>Saldo, harga, dan transaksi di sini sepenuhnya virtual.</small></div></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat"><span>Saldo virtual</span><strong id="balance">$10,000.00</strong><small>Available balance</small></article>
+      <article class="stat"><span>Equity</span><strong id="equity">$10,000.00</strong><small>Balance + unrealized P/L</small></article>
+      <article class="stat"><span>Unrealized P/L</span><strong id="unrealized">$0.00</strong><small>Open positions</small></article>
+      <article class="stat"><span>Margin level</span><strong id="marginLevel">—</strong><small>Demo account</small></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head"><div><p class="eyebrow">MARKET OVERVIEW</p><h2 id="assetTitle">BTC / USD</h2></div><div class="price-block"><strong id="marketPrice">$67,250.00</strong><span id="marketChange" class="positive">+0.00%</span></div></div>
+        <div class="asset-tabs" id="assetTabs">
+          <button class="active" data-asset="BTCUSD">BTC/USD</button><button data-asset="ETHUSD">ETH/USD</button><button data-asset="EURUSD">EUR/USD</button><button data-asset="XAUUSD">XAU/USD</button>
+        </div>
+        <div class="chart-wrap"><canvas id="chart" aria-label="Grafik harga simulasi"></canvas><div class="chart-label">SIMULATED PRICE FEED</div></div>
+        <div class="chart-foot"><span>Timeframe <b>M15</b></span><span>Data: generated locally</span></div>
+      </article>
+
+      <article class="panel order-panel">
+        <div class="panel-head"><div><p class="eyebrow">ORDER TICKET</p><h2>Place demo trade</h2></div><span class="pill">PAPER</span></div>
+        <label for="tradeAsset">Instrumen</label><select id="tradeAsset"><option value="BTCUSD">BTC/USD</option><option value="ETHUSD">ETH/USD</option><option value="EURUSD">EUR/USD</option><option value="XAUUSD">XAU/USD</option></select>
+        <label for="tradeAmount">Nominal posisi (USD)</label><input id="tradeAmount" type="number" min="1" max="1000000" step="1" value="100">
+        <div class="order-summary"><span>Harga eksekusi</span><b id="executionPrice">$67,250.00</b></div>
+        <div class="trade-buttons"><button id="buyBtn" class="buy">BUY / LONG</button><button id="sellBtn" class="sell">SELL / SHORT</button></div>
+        <p class="fineprint">Order hanya dicatat di simulator. Tidak dikirim ke broker atau bursa.</p>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">PORTFOLIO</p><h2>Posisi terbuka</h2></div><span class="count" id="positionCount">0 posisi</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Instrumen</th><th>Arah</th><th>Nominal</th><th>Harga masuk</th><th>P/L</th><th></th></tr></thead><tbody id="positionsBody"><tr><td colspan="6" class="empty">Belum ada posisi. Buat transaksi demo pertama lu.</td></tr></tbody></table></div>
+      </article>
+      <article class="panel deposit-panel">
+        <div class="panel-head"><div><p class="eyebrow">VIRTUAL WALLET</p><h2>Tambah saldo demo</h2></div></div>
+        <label for="depositAmount">Nominal simulasi</label><select id="depositAmount"><option value="500">$500</option><option value="1000">$1,000</option><option value="2000">$2,000</option><option value="5000">$5,000</option></select>
+        <label for="depositMethod">Metode simulasi</label><select id="depositMethod"><option>QRIS DEMO</option><option>Transfer bank DEMO</option><option>E-wallet DEMO</option></select>
+        <button id="depositBtn" class="primary full">Simulasikan top up</button>
+        <p class="fineprint">Tidak membuat QR pembayaran dan tidak menerima dana.</p>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-head"><div><p class="eyebrow">ACTIVITY LOG</p><h2>Riwayat aktivitas</h2></div><button id="clearHistory" class="quiet-btn">Bersihkan tampilan</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Detail</th><th>Perubahan</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Belum ada aktivitas.</td></tr></tbody></table></div>
+    </section>
+
+    <details class="panel admin-panel">
+      <summary><span><b>Admin / Scenario controls</b><small>Kontrol skenario edukasi lokal</small></span><span class="pill warning">LOCAL DEMO ONLY</span></summary>
+      <div class="admin-content">
+        <div class="notice">Panel ini sengaja tersedia untuk menguji skenario. Perubahan hanya memengaruhi data demo di browser ini, selalu dicatat, dan bukan bukti transaksi atau saldo sungguhan. Jangan gunakan sebagai panel admin untuk layanan publik.</div>
+        <div class="admin-grid">
+          <div><label for="adminBalance">Atur saldo virtual (USD)</label><input id="adminBalance" type="number" min="0" max="100000000" value="10000"><button id="setBalance" class="secondary full">Terapkan saldo</button></div>
+          <div><label for="adminAsset">Instrumen harga</label><select id="adminAsset"><option value="BTCUSD">BTC/USD</option><option value="ETHUSD">ETH/USD</option><option value="EURUSD">EUR/USD</option><option value="XAUUSD">XAU/USD</option></select><label for="adminPrice">Harga simulasi</label><input id="adminPrice" type="number" min="0.00001" step="any"><button id="setPrice" class="secondary full">Terapkan harga</button></div>
+          <div><label for="scenario">Skenario cepat</label><select id="scenario"><option value="normal">Pasar normal</option><option value="bull">Lonjakan naik +5%</option><option value="bear">Penurunan -5%</option><option value="crash">Kejutan pasar -15%</option></select><button id="applyScenario" class="secondary full">Jalankan skenario</button></div>
+        </div>
+      </div>
+    </details>
+    <footer>TradeLab is an educational simulator. No real orders, deposits, withdrawals, or investment services are provided.</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
